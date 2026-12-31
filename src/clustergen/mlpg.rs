@@ -32,6 +32,15 @@
 //! likelihood, but the sign test that computes it also decides whether a
 //! covariance is inverted or replaced by a fixed one, so it changes the
 //! output and is reproduced exactly, underflow included.
+//!
+//! # Provenance
+//!
+//! Ported to Rust, with modifications, from Flite's `src/cg/cst_mlpg.c`: HTS
+//! parameter generation by Heiga Zen, modified by Tomoki Toda, and integrated
+//! into Flite by Alan W Black. Copyright (c) 2001-2003 HTS Working Group,
+//! Nagoya Institute of Technology and Tokyo Institute of Technology; copyright
+//! (c) 2003-2004, 2008 Nagoya Institute of Technology and Carnegie Mellon
+//! University. The full notices are in `THIRD-PARTY-LICENSES.md`.
 
 /// The smoothed track: F0 in channel 0, then the static cepstrum.
 pub struct Smoothed {

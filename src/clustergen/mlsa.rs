@@ -15,8 +15,15 @@
 //! The arithmetic follows upstream exactly, including where a `float` voice
 //! parameter is combined with another `float` before being promoted: it is
 //! `(beta * alpha) as f64`, not `beta as f64 * alpha as f64`, and the two
-//! differ in the last bits. Upstream's own lineage for this file is HTS by way
-//! of Festvox's voice-conversion code; only the algorithm is taken.
+//! differ in the last bits.
+//!
+//! # Provenance
+//!
+//! Ported to Rust, with modifications, from Flite's `src/cg/cst_mlsa.c`: the
+//! HTS vocoder by Heiga Zen, extracted and modified by Tomoki Toda, and
+//! integrated into Flite by Alan W Black. Copyright (c) 2001-2003 HTS Working
+//! Group, Nagoya Institute of Technology and Tokyo Institute of Technology.
+//! The full notices are in `THIRD-PARTY-LICENSES.md`.
 
 use super::random::GlibcRandom;
 use crate::dsp::Flow;

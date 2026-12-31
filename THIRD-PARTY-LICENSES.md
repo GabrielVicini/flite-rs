@@ -1,20 +1,33 @@
-# Third-party data and licenses
+# Third-party code, data and licenses
 
-The Rust source code in this repository is licensed under the Apache License,
-Version 2.0 (see `LICENSE`). It is an independent implementation of published
-speech-synthesis techniques and is not derived from the source code of any
-other synthesiser.
+`flite-rs` is a Rust port of [CMU Flite](https://github.com/festvox/flite). The
+Rust source was written with reference to Flite's C source and follows it
+closely in places, so Flite's notices apply to the code as well as to the data.
+This project's own work is licensed under the Apache License, Version 2.0 (see
+`LICENSE`).
 
-The **data** is a different matter. Speech data, meaning a dictionary, trained models
-and recorded speech, cannot be reimplemented, only reused. The files listed
-below are redistributed under the terms they were originally published under.
-Those terms are permissive and impose no conditions on the Rust code, but they
-do require attribution, and this file provides it.
+The upstream terms are permissive. They ask that the copyright notices and
+disclaimers be kept, that modifications be marked, and that the original
+authors' names not be deleted. This file does that.
+
+Earlier releases described the Rust code as a clean-room or independent
+implementation. That was wrong, and this file replaces that description.
 
 If you redistribute this crate, or a binary built from it, keep this file and
 `NOTICE` with it.
 
 ---
+
+## The Rust source code
+
+| Rust source | Ported from | Notice |
+|---|---|---|
+| `src/`, except as listed below | Flite's C source | [CMU license](#cmu-license) |
+| `src/clustergen/mlpg.rs` | `src/cg/cst_mlpg.c` | [HTS-derived code](#hts-derived-code) |
+| `src/clustergen/mlsa.rs` | `src/cg/cst_mlsa.c` | [HTS-derived code](#hts-derived-code) |
+| the G.721 decoder in `src/dsp.rs` | `src/speech/g721.c`, `src/speech/g72x.c` | [Sun Microsystems notice](#sun-microsystems-notice) and [CMU license](#cmu-license) |
+
+Flite was written principally by Alan W Black and Kevin A. Lenzo.
 
 ## `data/cmu_us_kal.dat`: the voice
 
@@ -66,7 +79,10 @@ above:
 
 ## Modifications made
 
-The CMU license asks that modifications be marked clearly. They are:
+The licenses below ask that modifications be marked clearly. The code was
+translated from C to Rust, restructured, and given a different API; parts
+upstream computes but does not use were left out, and the behavioural
+differences are listed in the README. The changes to the data are:
 
 1. **Repackaging.** The data was converted from C source arrays into the binary
    container documented in `src/data.rs`, by `tools/gen_data.py`. The values are
@@ -83,7 +99,8 @@ No model was retrained, re-estimated, or otherwise altered in value.
 
 ## CMU license
 
-The following notice applies to the data files described above.
+The following notice applies to the ported Rust code and to the data files
+described above.
 
 ```
                   Language Technologies Institute
@@ -120,27 +137,171 @@ For the sections marked as jointly held, the same notice applies with the
 University of Edinburgh named alongside Carnegie Mellon University as a
 copyright holder and as an additional beneficiary of the disclaimer.
 
+## HTS-derived code
+
+Flite's `cst_mlpg.c` and `cst_mlsa.c` come from the HMM-Based Speech Synthesis
+System (HTS). They were written by Heiga Zen, extracted and modified by Tomoki
+Toda (tomoki@ics.nitech.ac.jp) for Festvox's voice-conversion code, and
+integrated into Flite by Alan W Black (awb@cs.cmu.edu). `src/clustergen/mlpg.rs`
+and `src/clustergen/mlsa.rs` are modified Rust ports of them.
+
+Both files carry this notice (`cst_mlsa.c` names HTS version 1.1b):
+
+```
+     The HMM-Based Speech Synthesis System (HTS): version 1.1.1
+                       HTS Working Group
+
+                  Department of Computer Science
+                  Nagoya Institute of Technology
+                               and
+   Interdisciplinary Graduate School of Science and Engineering
+                  Tokyo Institute of Technology
+                     Copyright (c) 2001-2003
+                       All Rights Reserved.
+
+ Permission is hereby granted, free of charge, to use and
+ distribute this software and its documentation without
+ restriction, including without limitation the rights to use,
+ copy, modify, merge, publish, distribute, sublicense, and/or
+ sell copies of this work, and to permit persons to whom this
+ work is furnished to do so, subject to the following conditions:
+
+   1. The code must retain the above copyright notice, this list
+      of conditions and the following disclaimer.
+
+   2. Any modifications must be clearly marked as such.
+
+ NAGOYA INSTITUTE OF TECHNOLOGY, TOKYO INSITITUTE OF TECHNOLOGY,
+ HTS WORKING GROUP, AND THE CONTRIBUTORS TO THIS WORK DISCLAIM
+ ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT
+ SHALL NAGOYA INSTITUTE OF TECHNOLOGY, TOKYO INSITITUTE OF
+ TECHNOLOGY, HTS WORKING GROUP, NOR THE CONTRIBUTORS BE LIABLE
+ FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY
+ DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS
+ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+ PERFORMANCE OF THIS SOFTWARE.
+```
+
+`cst_mlpg.c` additionally carries:
+
+```
+           Nagoya Institute of Technology, Aichi, Japan,
+                               and
+            Carnegie Mellon University, Pittsburgh, PA
+                  Copyright (c) 2003-2004,2008
+                       All Rights Reserved.
+
+ Permission is hereby granted, free of charge, to use and
+ distribute this software and its documentation without
+ restriction, including without limitation the rights to use,
+ copy, modify, merge, publish, distribute, sublicense, and/or
+ sell copies of this work, and to permit persons to whom this
+ work is furnished to do so, subject to the following conditions:
+
+   1. The code must retain the above copyright notice, this list
+      of conditions and the following disclaimer.
+   2. Any modifications must be clearly marked as such.
+   3. Original authors' names are not deleted.
+
+ NAGOYA INSTITUTE OF TECHNOLOGY, CARNEGIE MELLON UNIVERSITY, AND
+ THE CONTRIBUTORS TO THIS WORK DISCLAIM ALL WARRANTIES WITH
+ REGARD TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL NAGOYA INSTITUTE
+ OF TECHNOLOGY, CARNEGIE MELLON UNIVERSITY, NOR THE CONTRIBUTORS
+ BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR
+ ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+ PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE
+ OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+Flite's `COPYING` gives this notice for both files:
+
+```
+           Nagoya Institute of Technology, Aichi, Japan,
+      Nara Institute of Science and Technology, Nara, Japan
+                               and
+            Carnegie Mellon University, Pittsburgh, PA
+                     Copyright (c) 2003-2004
+                       All Rights Reserved.
+
+ Permission is hereby granted, free of charge, to use and
+ distribute this software and its documentation without
+ restriction, including without limitation the rights to use,
+ copy, modify, merge, publish, distribute, sublicense, and/or
+ sell copies of this work, and to permit persons to whom this
+ work is furnished to do so, subject to the following conditions:
+
+   1. The code must retain the above copyright notice, this list
+      of conditions and the following disclaimer.
+   2. Any modifications must be clearly marked as such.
+   3. Original authors' names are not deleted.
+
+ NAGOYA INSTITUTE OF TECHNOLOGY, NARA INSTITUTE OF SCIENCE AND
+ TECHNOLOGY, CARNEGIE MELLON UNIVERSITY, AND THE CONTRIBUTORS TO
+ THIS WORK DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,
+ INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS,
+ IN NO EVENT SHALL NAGOYA INSTITUTE OF TECHNOLOGY, NARA
+ INSTITUTE OF SCIENCE AND TECHNOLOGY, CARNEGIE MELLON UNIVERSITY,
+ NOR THE CONTRIBUTORS BE LIABLE FOR ANY SPECIAL, INDIRECT OR
+ CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+ NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+## Sun Microsystems notice
+
+This applies to the G.721 decoder in `src/dsp.rs`, a modified Rust port of the
+code Flite bundles. Flite's `g721.c` also carries the CMU license above.
+
+```
+This source code is a product of Sun Microsystems, Inc. and is provided
+for unrestricted use.  Users may copy or modify this source code without
+charge.
+
+SUN SOURCE CODE IS PROVIDED AS IS WITH NO WARRANTIES OF ANY KIND INCLUDING
+THE WARRANTIES OF DESIGN, MERCHANTIBILITY AND FITNESS FOR A PARTICULAR
+PURPOSE, OR ARISING FROM A COURSE OF DEALING, USAGE OR TRADE PRACTICE.
+
+Sun source code is provided with no support and without any obligation on
+the part of Sun Microsystems, Inc. to assist in its use, correction,
+modification or enhancement.
+
+SUN MICROSYSTEMS, INC. SHALL HAVE NO LIABILITY WITH RESPECT TO THE
+INFRINGEMENT OF COPYRIGHTS, TRADE SECRETS OR ANY PATENTS BY THIS SOFTWARE
+OR ANY PART THEREOF.
+
+In no event will Sun Microsystems, Inc. be liable for any lost revenue
+or profits or other special, indirect and consequential damages, even if
+Sun has been advised of the possibility of such damages.
+
+Sun Microsystems, Inc.
+2550 Garcia Avenue
+Mountain View, California  94043
+```
+
 ## Algorithms implemented from published specifications
 
 These are noted for provenance; they impose no license conditions.
 
-- **G.711 µ-law companding** and **G.721 32 kbit/s ADPCM** (`src/dsp.rs`) are
-  ITU-T recommendations, implemented here from their published algorithm
-  descriptions.
+- **G.711 µ-law companding** (`src/dsp.rs`) is an ITU-T recommendation.
 - **RIFF/WAVE** (`src/wav.rs`) is a published container format.
 
 ## Acknowledgements
 
-The techniques this crate implements were developed by Alan W Black, Kevin A.
+The engine this crate ports was developed by Alan W Black, Kevin A.
 Lenzo, and colleagues at Carnegie Mellon University's Language Technologies
 Institute, building on the Festival Speech Synthesis System from the Centre for
 Speech Technology Research at the University of Edinburgh. This project exists
-because they published both the methods and the data.
+because they published the methods, the code and the data.
 
 Neither Carnegie Mellon University nor the University of Edinburgh endorses
 this project.
 
-## Clustergen voice data and algorithms
+## Clustergen voice data
 
 `data/cmu_us_slt.dat` is converted by `tools/gen_data.py` from the Clustergen
 voice CMU Flite ships in its own source tree at `lang/cmu_us_slt`: the state
@@ -150,20 +311,13 @@ filters. It carries the same CMU terms as the rest of the Flite data recorded
 above, and `docs/clustergen-voice-data.md` records where it comes from and how
 to reproduce the conversion from a pinned upstream revision.
 
-The algorithms reimplemented in `src/clustergen/mlpg.rs` and
-`src/clustergen/mlsa.rs` come with a longer lineage than the rest of this
-crate, and it is worth crediting even though no code crossed over. Upstream's
-`src/cg/cst_mlpg.c` and `src/cg/cst_mlsa.c` are, by their own headers, taken
-from the Nagoya Institute of Technology's HTS by way of Festvox's
-voice-conversion code, extracted and modified by Tomoki Toda
-(tomoki@ics.nitech.ac.jp) and integrated into Flite by Alan W Black
-(awb@cs.cmu.edu). Those files carry the Nagoya Institute of Technology and
-Carnegie Mellon University copyright and the same permissive terms. The
-maximum-likelihood parameter generation and the Mel Log Spectrum Approximation
-filter are their work; what is here is a clean-room Rust implementation of the
-published algorithms, written from the C as a specification.
+The code that drives it, `src/clustergen/mlpg.rs` and `src/clustergen/mlsa.rs`,
+is covered under [HTS-derived code](#hts-derived-code).
 
-`src/clustergen/random.rs` reimplements glibc's `random()` from the published
-TYPE_3 additive-feedback algorithm, not from glibc's source. It exists because
+`src/clustergen/random.rs` implements the publicly documented TYPE_3
+additive-feedback algorithm behind glibc's `random()`. It exists because
 upstream's vocoder calls `rand()`; `tools/reference/refrand.c` is the same
-algorithm on the reference side, and both are explained there.
+algorithm on the reference side, and both are explained there. The code was
+written by an AI model. The recorded session shows no glibc source being
+opened, but what the model had seen in training is not known, so it is not
+claimed to be a clean-room implementation.

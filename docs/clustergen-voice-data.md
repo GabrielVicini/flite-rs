@@ -91,9 +91,9 @@ The CG data carries the same CMU terms as the rest of the Flite data already
 converted by `gen_data.py`; `src/cg` and `lang/cmu_us_*` are under the same
 permissive CMU licence quoted in `THIRD-PARTY-LICENSES.md`. The MLSA and MLPG
 code those directories contain additionally credits the Nagoya Institute of
-Technology (HTS) and Tomoki Toda; `THIRD-PARTY-LICENSES.md` records that,
-because the *algorithms* reimplemented here come from that lineage even though
-none of its code does.
+Technology (HTS) and Tomoki Toda. `src/clustergen/mlpg.rs` and
+`src/clustergen/mlsa.rs` are ports of that code, so its notices apply to them;
+`THIRD-PARTY-LICENSES.md` reproduces them.
 
 ## Data ownership
 

@@ -6,6 +6,15 @@ and, in part, jointly by Carnegie Mellon University and the University of
 Edinburgh. See THIRD-PARTY-LICENSES.md for the full terms, the list of
 affected files, and the modifications that were made.
 
-The Rust source code in this distribution is an independent implementation
-licensed under the Apache License, Version 2.0 (see LICENSE). It is not
-derived from the source code of any other speech synthesis system.
+The Rust source code in this distribution is a port of CMU Flite
+(https://github.com/festvox/flite), written with reference to its C source and
+modified from it. This project's own work is licensed under the Apache License,
+Version 2.0 (see LICENSE). The ported code also carries the notices of:
+
+  - Carnegie Mellon University (Flite)
+  - the HTS Working Group, Nagoya Institute of Technology, Tokyo Institute of
+    Technology and Nara Institute of Science and Technology (the Clustergen
+    MLPG and MLSA code)
+  - Sun Microsystems, Inc. (the G.721 ADPCM decoder)
+
+Those notices are reproduced in full in THIRD-PARTY-LICENSES.md.

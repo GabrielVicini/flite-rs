@@ -6,7 +6,7 @@
 
 Text-to-speech in pure Rust. Small, fast, and dependency-free.
 
-A clean-room implementation of the synthesis used by CMU's Flite and Festival:
+A Rust port of CMU's Flite, the small sibling of Festival:
 CART-based duration, phrasing and intonation models, rule-based
 letter-to-sound, and two waveform backends — residual-excited LPC over a
 diphone database, and Clustergen statistical parametric synthesis through an
@@ -328,8 +328,8 @@ phones do not.
 The voice and the trained models come from Flite and Festival and are
 redistributed under their original permissive terms. A dictionary and a recorded
 speaker cannot be reimplemented, only reused. `THIRD-PARTY-LICENSES.md` records
-what came from where, what was changed and who to credit; those terms cover the
-data files only and impose nothing on the Rust code.
+what came from where, what was changed and who to credit. Those terms apply to
+the Rust code as well as to the data, because the code is a port of Flite's C.
 
 `tools/gen_data.py` regenerates `data/*.dat` from a Flite source tree, needed
 only when rebuilding or replacing the data:
@@ -383,4 +383,7 @@ $ cargo clippy --all-targets
 
 ## Licence
 
-Apache-2.0. See `LICENSE`, `NOTICE` and `THIRD-PARTY-LICENSES.md`.
+Apache-2.0 for this project's own work. The code is a port of CMU Flite and the
+data comes from it, so the permissive CMU, HTS/Nagoya and Sun Microsystems
+notices apply too; keep them when you redistribute. See `LICENSE`, `NOTICE` and
+`THIRD-PARTY-LICENSES.md`.

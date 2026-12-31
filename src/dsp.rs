@@ -82,6 +82,10 @@ pub const ADPCM_LEAD_IN: usize = 8;
 // `i32` intermediates) are part of the algorithm's definition, not an
 // implementation detail. The fixed-point truncation is what the encoder
 // assumed.
+//
+// Ported to Rust, with modifications, from the Sun Microsystems, Inc. CCITT
+// ADPCM code that Flite bundles as `src/speech/g721.c` and `g72x.c`. Sun's
+// notice is in `THIRD-PARTY-LICENSES.md`.
 
 #[rustfmt::skip]
 const POWER2: [i16; 15] = [1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000];

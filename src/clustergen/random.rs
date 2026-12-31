@@ -39,10 +39,13 @@
 /// glibc's `random()`, which is what its `rand()` returns.
 ///
 /// The TYPE_3 generator: a 31-element additive-feedback sequence seeded from a
-/// Lehmer generator, with the first 310 outputs discarded. Reproduced from the
-/// algorithm, not from glibc's source, and checked in the tests below against
-/// the sequence `rand()` is universally known to produce from the default
-/// seed.
+/// Lehmer generator, with the first 310 outputs discarded. This implements the
+/// publicly documented algorithm, and is checked in the tests below against the
+/// sequence `rand()` is universally known to produce from the default seed.
+///
+/// It was written by an AI model. The recorded session shows no glibc source
+/// being opened, but what the model had seen in training is not known, so this
+/// is not claimed to be a clean-room implementation.
 pub struct GlibcRandom {
     /// The 31-element feedback state, as a ring.
     state: [u32; 31],
@@ -68,9 +71,8 @@ impl GlibcRandom {
         state[0] = seed;
         for i in 1..31 {
             // r[i] = 16807 * r[i-1] mod 2^31-1, by Schrage's method so that
-            // the intermediate product stays inside 32 signed bits. glibc
-            // computes it exactly this way, and the comment there notes the
-            // result can be negative before the correction.
+            // the intermediate product stays inside 32 signed bits. The
+            // result can be negative, which the correction below undoes.
             let previous = state[i - 1] as i64;
             let hi = previous / 127_773;
             let lo = previous % 127_773;

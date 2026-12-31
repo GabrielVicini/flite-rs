@@ -1,7 +1,7 @@
 //! A small, fast, portable text-to-speech engine.
 //!
-//! `flite-rs` is a clean-room Rust implementation of the diphone concatenative
-//! synthesis techniques used by CMU's Flite and Festival: CART-based duration,
+//! `flite-rs` is a pure-Rust port of CMU Flite, covering the diphone
+//! concatenative synthesis it shares with Festival: CART-based duration,
 //! phrasing and intonation models, rule-based letter-to-sound, and
 //! residual-excited LPC waveform generation. It carries no C code and no
 //! runtime dependencies, and the models and voice data are embedded in the

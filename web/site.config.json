@@ -68,7 +68,7 @@
     },
     {
       "label": "Long",
-      "text": "Speech synthesis by rule has a long history at Carnegie Mellon. Festival came first, then Flite, which stripped the same models down until they fit on a handheld. This is that engine again, written from the published descriptions rather than translated from the source, and compiled to run where you are reading."
+      "text": "Speech synthesis by rule has a long history at Carnegie Mellon. Festival came first, then Flite, which stripped the same models down until they fit on a handheld. This is that engine again, ported to Rust from the original C, and compiled to run where you are reading."
     }
   ],
   "panels": {
